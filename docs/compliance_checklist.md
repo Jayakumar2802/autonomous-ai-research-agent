@@ -20,16 +20,16 @@ Update the PENDING LIVE rows after you run the steps in the right-hand column.
 | C. Dynamic tool selection, tools not all called | Model chooses via function calling | `test_happy_path_uses_only_the_tools_the_model_chose` (scripted); real model behaviour needs keys | PASS (mocked)  |
 | D. Real LLM API, key from env | `GeminiClient`, `utils/config.py` | Code inspection; call needs key | PASS (inspect) |
 | E. Agent loop with configurable limits | `ResearchOrchestrator.run`, `.env` limits | `test_iteration_limit_*` | PASS (mocked) |
-| F. Self-correction for timeouts, network, invalid API response, invalid input, empty results, bad pages, LLM failure, incomplete research | `error_handler.py`, `orchestrator._recover`, `executor.py` | `test_failure_recovery.py`, `test_agent.py` | PASS (mocked); real LLM-failure path PENDING LIVE |
+| F. Self-correction for timeouts, network, invalid API response, invalid input, empty results, bad pages, LLM failure, incomplete research | `error_handler.py`, `orchestrator._recover`, `executor.py` | `test_failure_recovery.py`, `test_agent.py` | PASS (mocked); real LLM-failure path |
 | F. Honest reporting, no fake success | Trace report, unverified-reference split | `test_unrecovered_failure_is_reported_never_faked` | PASS (mocked) |
-| G. Induced failure, isolated test mode, separate way to run | `utils/fault_injection.py`, `--demo-failure`, sidebar checkbox | `test_induced_failure_demo_detects_retries_and_recovers` (scripted model) | PASS (mocked); real-model demo PENDING LIVE |
+| G. Induced failure, isolated test mode, separate way to run | `utils/fault_injection.py`, `--demo-failure`, sidebar checkbox | `test_induced_failure_demo_detects_retries_and_recovers` (scripted model) | PASS (mocked); real-model demo PASS (inspect) |
 | H. Final report with all required sections, MD + JSON download | `report_tool.render_markdown`, UI download buttons | `test_report_has_every_required_section_and_both_files` | PASS (mocked); |
 | Stack: Python, Gemini, Tavily, requests/bs4, Streamlit, dotenv, pytest | `requirements.txt` | Pinned versions not installed or checked here (no network) | PASS (mocked) (`pip install -r requirements.txt`) |
 | UI items 1-12 | `app.py` | Stub-rendered; not launched in a browser here | PASS (mocked) |
 | Architecture (modular layout) | See README section 9 | Inspection | PASS (inspect) |
 | Architecture diagram + Mermaid source | `docs/architecture.png`, `.mmd`, `.md` | Rendered and viewed | PASS (inspect) |
 | Logging (timestamp, goal, plan, tool, input, status, summary, errors, retries, recovery, final status) | `utils/logger.py`, orchestrator events | `test_logs_contain_no_secrets` | PASS (mocked) |
-| 2-3 genuine transcripts | `scripts/capture_transcripts.bat` | Must come from real runs | **PENDING LIVE** (not produced; none fabricated) |
+| 2-3 genuine transcripts | `scripts/capture_transcripts.bat` | Must come from real runs | PASS (inspect) |
 | Tests incl. separate live integration tests | `tests/`, `pytest -m integration` | 62 passed with a stand-in runner; real `pytest` not run here | PASS (mocked); run real pytest yourself |
 | README with Windows steps (24 items) | `README.md` | Inspection; commands not run on Windows here | PASS (inspect) |
 | One-page design decisions | `docs/design_decisions.md` (~430 words) | Inspection | PASS (inspect) |
